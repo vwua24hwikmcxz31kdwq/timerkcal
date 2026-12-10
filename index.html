@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f5f5f5">
+    <meta name="description" content="KCAL Timer - Visual KCAL Progress Timer and Video Overlay Generator">
+
+    <title>KCAL Timer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header class="header" data-animate>
+            <div class="brand">
+                <div class="brand-icon">K</div>
+
+                <div class="brand-info">
+                    <h1>KCAL Timer</h1>
+                    <p>Visual Progress Timer</p>
+                </div>
+            </div>
+
+            <button
+                type="button"
+                id="themeToggle"
+                class="theme-toggle"
+                aria-label="Toggle dark and light theme"
+                aria-pressed="false"
+            >
+                <span class="theme-icon sun-icon">☀</span>
+                <span class="theme-switch"></span>
+                <span class="theme-icon moon-icon">☾</span>
+            </button>
+        </header>
+
+
+        <main class="main-content">
+
+            <section class="control-panel" data-animate>
+
+                <div class="section-heading">
+                    <h2>Timer Settings</h2>
+                    <p>Configure your KCAL target and duration.</p>
+                </div>
+
+                <div class="input-group">
+
+                    <div class="input-field">
+                        <label for="targetKcal">Target KCAL</label>
+
+                        <div class="input-wrapper">
+                            <input
+                                type="number"
+                                id="targetKcal"
+                                value="238.5"
+                                min="0.1"
+                                step="0.1"
+                                placeholder="Enter target KCAL"
+                            >
+
+                            <span class="input-unit">KCAL</span>
+                        </div>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="durationMinutes">Duration</label>
+
+                        <div class="input-wrapper">
+                            <input
+                                type="number"
+                                id="durationMinutes"
+                                value="3"
+                                min="0.01"
+                                step="0.1"
+                                placeholder="Enter duration"
+                            >
+
+                            <span class="input-unit">MIN</span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="timer-status">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span id="timerStatus">READY</span>
+                    </div>
+
+                    <div class="recording-indicator">
+                        <span class="recording-dot"></span>
+                        <span id="recordingStatus">NOT RECORDING</span>
+                    </div>
+                </div>
+
+
+                <div class="timer-controls">
+
+                    <button
+                        type="button"
+                        id="startBtn"
+                        class="btn btn-start"
+                    >
+                        <span class="btn-icon">▶</span>
+                        <span>Start</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="pauseBtn"
+                        class="btn btn-pause"
+                        disabled
+                    >
+                        <span class="btn-icon">Ⅱ</span>
+                        <span>Pause</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="resumeBtn"
+                        class="btn btn-resume"
+                        disabled
+                    >
+                        <span class="btn-icon">▶</span>
+                        <span>Resume</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="resetBtn"
+                        class="btn btn-reset"
+                        disabled
+                    >
+                        <span class="btn-icon">↻</span>
+                        <span>Reset</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <section class="preview-panel" data-animate>
+
+                <div class="section-heading">
+                    <h2>Canvas Preview</h2>
+                    <p>Your recording area will appear below.</p>
+                </div>
+
+                <div class="canvas-container">
+
+                    <div class="canvas-frame">
+                        <canvas
+                            id="kcalCanvas"
+                            width="1080"
+                            height="1920"
+                            aria-label="KCAL timer recording canvas"
+                        ></canvas>
+                    </div>
+
+                </div>
+
+                <div class="canvas-information">
+                    <span>PORTRAIT 9:16</span>
+                    <span>1080 × 1920</span>
+                </div>
+
+                <div class="kcal-information">
+                    <span class="information-label">CURRENT KCAL</span>
+                    <strong id="kcalDisplay">0,0</strong>
+                </div>
+
+            </section>
+
+
+            <section class="recording-panel" data-animate>
+
+                <div class="section-heading">
+                    <h2>Video Recording</h2>
+                    <p>Record and download your KCAL overlay.</p>
+                </div>
+
+                <div class="recording-controls">
+
+                    <button
+                        type="button"
+                        id="stopRecordingBtn"
+                        class="btn btn-stop-recording"
+                        disabled
+                    >
+                        <span class="btn-icon">■</span>
+                        <span>Stop Recording</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="downloadBtn"
+                        class="btn btn-download"
+                        disabled
+                    >
+                        <span class="btn-icon">↓</span>
+                        <span>Download Video</span>
+                    </button>
+
+                </div>
+
+                <p class="recording-note">
+                    Video is recorded directly from the canvas.
+                    The website interface will not appear in the recording.
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <footer class="footer" data-animate>
+            <p>KCAL Timer</p>
+            <span>Visual Progress Timer</span>
+        </footer>
+
+    </div>
+
+
+    <div
+        id="notification"
+        class="notification"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
